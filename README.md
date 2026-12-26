@@ -21,6 +21,10 @@ python benchmark.py --count 10000 --repetitions 3
 
 The final verification example deliberately fails with an integrity error and exit status 1. The first verification confirms internal consistency only; the separately supplied checkpoint adds an exact-chain comparison. Treat redirected create output as invalid if create exits nonzero; the CLI streams and may have written earlier valid receipts before it encounters a bad event. Do not overwrite original inputs.
 
+## CLI demonstration
+
+Read the [captured synthetic CLI transcript](docs/cli-demo.md) for successful verification with and without a checkpoint and rejection of a modified fixture. The transcript contains real command output from an in-memory execution, not a screenshot or video.
+
 ## Design
 
 ```mermaid
