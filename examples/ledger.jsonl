@@ -1,0 +1,2 @@
+{"digest":"5fb998b0c036ddb6ba32e7fe771be64854db8b99a82167b55bfb0900d751393d","event":{"action":"review","case":"SIM-001"},"index":0,"previous":"0000000000000000000000000000000000000000000000000000000000000000","version":1}
+{"digest":"88d72c0fbbe0f64fa73dab1632b9d8cbc7a63804ffbeefa3d51aff73d51fecfa","event":{"action":"close","case":"SIM-001"},"index":1,"previous":"5fb998b0c036ddb6ba32e7fe771be64854db8b99a82167b55bfb0900d751393d","version":1}
