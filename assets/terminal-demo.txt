@@ -1,0 +1,22 @@
+ReceiptChainLab: captured Linux terminal output
+Published code 0bc91f65fd6b5523b2e072343ccf3a0717c3ccde
+Synthetic receipt verification • Linux/Python
+
+$ python receipt_chain.py verify examples/ledger.jsonl
+{"anchored": false, "checkpoint": {"count": 2, "head": "88d72c0fbbe0f64fa73dab1632b9d8cbc7a63804ffbeefa3d51aff73d51fecfa", "version": 1}, "valid": true}
+Exit code: 0
+
+$ python receipt_chain.py verify examples/ledger.jsonl --checkpoint examples/checkpoint.json
+{"anchored": true, "checkpoint": {"count": 2, "head": "88d72c0fbbe0f64fa73dab1632b9d8cbc7a63804ffbeefa3d51aff73d51fecfa", "version": 1}, "valid": true}
+Exit code: 0
+
+$ python receipt_chain.py verify examples/tampered.jsonl --checkpoint examples/checkpoint.json
+invalid: digest mismatch at record 0
+Exit code: 1
+
+$ python -m unittest -q
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+OK
+Exit code: 0
