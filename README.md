@@ -1,10 +1,6 @@
 # ReceiptChainLab
 
-> A lightweight, offline teaching lab for hash-linked audit receipts. Not a cryptocurrency, blockchain network, or production ledger.
-
-Hash chains are useful for learning the difference between detecting changed bytes and proving an event really occurred. ReceiptChainLab creates receipts from local JSON Lines, verifies every link, and optionally compares the resulting head and count with a separately trusted checkpoint.
-
-**Python 3.10+ · standard library only · no network · synthetic fixtures · explicit limits**
+A Python teaching lab that creates hash-linked receipts from local JSON Lines, verifies every link and optionally compares the chain head and count with an independently trusted checkpoint. Runs offline with synthetic fixtures and the Python 3.10+ standard library. It checks integrity, not whether events really occurred, and is not a blockchain network or production ledger.
 
 ## Quick start
 
