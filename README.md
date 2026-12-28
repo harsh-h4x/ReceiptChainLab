@@ -9,13 +9,17 @@ From the repository directory:
 ```sh
 python receipt_chain.py create examples/events.jsonl > demo-ledger.jsonl
 python receipt_chain.py verify demo-ledger.jsonl
+python receipt_chain.py checkpoint demo-ledger.jsonl > demo-checkpoint.json
+python receipt_chain.py verify demo-ledger.jsonl --checkpoint demo-checkpoint.json
 python receipt_chain.py verify examples/ledger.jsonl --checkpoint examples/checkpoint.json
 python receipt_chain.py verify examples/tampered.jsonl --checkpoint examples/checkpoint.json
 python -m unittest -v
 python benchmark.py --count 10000 --repetitions 3
 ```
 
-The final verification example deliberately fails with an integrity error and exit status 1. The first verification confirms internal consistency only; the separately supplied checkpoint adds an exact-chain comparison. Treat redirected create output as invalid if create exits nonzero; the CLI streams and may have written earlier valid receipts before it encounters a bad event. Do not overwrite original inputs.
+The checkpoint command emits a standalone checkpoint JSON only after verifying every receipt. Keep the checkpoint separately and protect it from unauthorized replacement; a checkpoint copied from an already untrusted chain is not an independent trust anchor.
+
+The deliberate tampered-fixture verification fails with an integrity error and exit status 1. The first verification confirms internal consistency only; the separately supplied checkpoint adds an exact-chain comparison. Treat redirected create output as invalid if create exits nonzero; the CLI streams and may have written earlier valid receipts before it encounters a bad event. Do not overwrite original inputs.
 
 ## CLI demonstration
 
