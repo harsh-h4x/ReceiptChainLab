@@ -155,7 +155,7 @@ def verify(records: Iterable[dict[str, Any]], trusted: dict[str, Any] | None = N
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for command in ("create", "verify"):
+    for command in ("create", "verify", "checkpoint"):
         cmd = sub.add_parser(command)
         cmd.add_argument("input", help="local JSONL file")
         if command == "verify":
@@ -169,6 +169,9 @@ def main(argv: list[str] | None = None) -> int:
                 for record in receipts(records):
                     sys.stdout.buffer.write(canonical(record) + b"\n")
                 sys.stdout.buffer.flush()
+            elif args.command == "checkpoint":
+                # Only emit an anchor after the entire chain validates.
+                print(json.dumps(verify(records)["checkpoint"], sort_keys=True))
             else:
                 trusted = None
                 if args.checkpoint:
