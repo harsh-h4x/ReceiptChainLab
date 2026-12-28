@@ -2,6 +2,8 @@ import copy
 import io
 import json
 import unittest
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch
 import receipt_chain as rc
 
 
@@ -83,6 +85,30 @@ class ReceiptTests(unittest.TestCase):
     def test_checkpoint_type(self):
         bad = dict(self.anchor, count=True)
         with self.assertRaises(rc.LedgerError): rc.verify(self.records, bad)
+
+
+    def test_checkpoint_cli_roundtrip(self):
+        encoded = b"".join(rc.canonical(record) + b"\n" for record in self.records)
+        output = io.StringIO()
+        with patch("builtins.open", return_value=io.BytesIO(encoded)):
+            with redirect_stdout(output):
+                self.assertEqual(rc.main(["checkpoint", "fixture.jsonl"]), 0)
+        self.assertEqual(json.loads(output.getvalue()), self.anchor)
+        output = io.StringIO()
+        with patch("builtins.open", side_effect=[io.BytesIO(encoded), io.BytesIO(json.dumps(self.anchor).encode())]):
+            with redirect_stdout(output):
+                self.assertEqual(rc.main(["verify", "fixture.jsonl", "--checkpoint", "anchor.json"]), 0)
+        self.assertTrue(json.loads(output.getvalue())["anchored"])
+
+    def test_checkpoint_cli_tampered_no_output(self):
+        self.records[-1]["event"]["action"] = "changed"
+        encoded = b"".join(rc.canonical(record) + b"\n" for record in self.records)
+        output, errors = io.StringIO(), io.StringIO()
+        with patch("builtins.open", return_value=io.BytesIO(encoded)):
+            with redirect_stdout(output), redirect_stderr(errors):
+                self.assertEqual(rc.main(["checkpoint", "fixture.jsonl"]), 1)
+        self.assertEqual(output.getvalue(), "")
+        self.assertIn("digest mismatch", errors.getvalue())
 
 
 if __name__ == "__main__":
