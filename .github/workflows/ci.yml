@@ -28,3 +28,29 @@ jobs:
             echo 'Tampered fixture unexpectedly accepted' >&2
             exit 1
           fi
+      - name: Build and inspect Python distributions
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check dist/*
+      - name: Test installed wheel from outside repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install dist/*.whl
+          cp examples/events.jsonl "$RUNNER_TEMP/receipt-events.jsonl"
+          cp examples/tampered.jsonl "$RUNNER_TEMP/receipt-tampered.jsonl"
+          cd "$RUNNER_TEMP"
+          receiptchainlab create receipt-events.jsonl > receipt-ledger.jsonl
+          receiptchainlab checkpoint receipt-ledger.jsonl > receipt-checkpoint.json
+          receiptchainlab verify receipt-ledger.jsonl --checkpoint receipt-checkpoint.json > receipt-result.json
+          python -c "import json; result=json.load(open('receipt-result.json')); assert result['valid'] and result['anchored'] and result['checkpoint']['count'] == 2"
+          if receiptchainlab checkpoint receipt-tampered.jsonl > rejected.json; then
+            echo 'Unexpected acceptance' >&2; exit 1
+          fi
+          test ! -s rejected.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        with:
+          name: receiptchainlab-distribution
+          path: dist/*
