@@ -2,6 +2,20 @@
 
 A Python teaching lab that creates hash-linked receipts from local JSON Lines, verifies every link and optionally compares the chain head and count with an independently trusted checkpoint. Runs offline with synthetic fixtures and the Python 3.10+ standard library. It checks integrity, not whether events really occurred, and is not a blockchain network or production ledger.
 
+## Install
+
+From a checkout with Python 3.10 or newer:
+
+```sh
+python -m pip install .
+receiptchainlab --help
+receiptchainlab create examples/events.jsonl > demo-ledger.jsonl
+receiptchainlab checkpoint demo-ledger.jsonl > demo-checkpoint.json
+receiptchainlab verify demo-ledger.jsonl --checkpoint demo-checkpoint.json
+```
+
+The same command is available from a wheel built with `python -m build`. The Python module `receipt_chain` remains importable. The distribution is not claimed to be published to PyPI.
+
 ## Quick start
 
 From the repository directory:
