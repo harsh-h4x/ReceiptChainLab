@@ -68,7 +68,7 @@ See [format notes](docs/format.md), [experiment results](docs/experiment.md), an
 
 All fixtures are fictional. Local validation on Linux/Python 3.12.16: 20 unit tests passed; a CLI pipeline verified two records and rejected a malformed receipt. The benchmark measures creation and verification of a list-backed synthetic workload, not disk or production performance.
 
-AI-assisted development; owner review encouraged. See `LICENSE`.
+Development used AI assistance. See `LICENSE`.
 
 ## Verified local terminal demo
 
@@ -79,3 +79,5 @@ Published synthetic ledger verifies; separately provided checkpoint anchors the 
 [Silent animated transcript replay](assets/terminal-demo.gif) · [Exact command transcript](assets/terminal-demo.txt)
 
 The PNG and GIF are rendered from a real Linux/Python execution on synthetic examples, not a native screen recording. No network or external credentials were used.
+
+**Verification checked 29 December 2026:** [4/4 CI jobs passed](https://github.com/harsh-h4x/ReceiptChainLab/actions/runs/52415496770) for Linux and Windows Python 3.10/3.12 installed CLI checks. This records the tested revision, not a new production-readiness certification.
